@@ -194,11 +194,53 @@
     .card-body{ padding:8px 10px 10px; gap:4px; }
     .card-title{ font-size:12px; }
     .card-price{ font-size:14px; }
-    .card-footer{ padding:6px 10px 10px; }
-    .btn-whatsapp{ padding:7px; border-radius:50%; }
-    .btn-whatsapp-label{ display:none; }
+    .card-footer{ padding:6px 10px 10px; flex-wrap:wrap; }
+    .btn-whatsapp{ padding:7px 9px; }
+    
     .btn-whatsapp svg{ width:15px; height:15px; }
   }
+
+  /* ---------- Preventa ---------- */
+  [hidden]{display:none !important;}
+  .lp{max-width:1280px;margin:0 auto;padding:28px 16px;border-bottom:1px solid var(--border);}
+  .lp h2{margin:0 0 14px;font-family:var(--font-display);font-size:22px;}
+  .lp p{color:var(--silver);line-height:1.5;}
+  .kicker{color:#ff6b66;font-weight:700;font-size:13px;}
+  .hero h2{font-size:32px;line-height:1.1;margin:8px 0;}
+  .btn-main,.btn-alt{display:flex;justify-content:center;align-items:center;min-height:50px;max-width:420px;margin-top:10px;border-radius:8px;font-weight:700;cursor:pointer;width:100%;font-size:15px;font-family:var(--font-body);color:#fff;}
+  .btn-main{background:#C50500;border:none;}
+  .btn-alt{background:transparent;border:1px solid var(--border-hover);}
+  .steps{padding-left:20px;margin:0;line-height:1.9;}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;}
+  .chip{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--border-hover);background:transparent;color:#fff;font:inherit;cursor:pointer;}
+  .chip[aria-pressed="true"]{background:#C50500;border-color:#C50500;}
+  .trust{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;}
+  .trust div{border:1px solid var(--border);border-radius:9px;padding:14px;text-align:center;font-size:13px;}
+  .faq b{display:block;margin-top:12px;}
+  .faq p{margin:4px 0;}
+  .btn-whatsapp{background:#C50500;}
+  .btn-wsp{background:#128C4A;text-decoration:none;}
+  a.btn-alt,a.btn-main{text-decoration:none;}
+  .flotante{position:fixed;right:12px;bottom:12px;z-index:50;background:#128C4A;color:#fff;font-family:var(--font-body);font-weight:700;font-size:14px;padding:14px 18px;border-radius:28px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.5);}
+  body{padding-bottom:64px;}
+  .card-adelanto{width:100%;font-size:12px;color:var(--silver);font-family:var(--font-body);}
+  #cajaVideo iframe,#cajaVideo video{width:100%;max-width:420px;aspect-ratio:9/16;border:0;border-radius:9px;display:block;background:#000;}
+  .resenas,.capturas{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;}
+  .resena{border:1px solid var(--border);border-radius:9px;padding:14px;}
+  .stars{color:#FFC233;letter-spacing:2px;}
+  .promedio{font-size:18px;}
+  .capturas img{width:100%;border-radius:9px;border:1px solid var(--border);}
+  .campo{display:block;width:100%;max-width:420px;box-sizing:border-box;margin-top:10px;padding:12px;border-radius:8px;border:1px solid var(--border-hover);background:var(--card);color:#fff;font:16px var(--font-body);}
+  .estrellas-input button{width:48px;height:48px;border:0;background:none;font-size:34px;color:#55555c;cursor:pointer;padding:0;}
+  .estrellas-input button.on{color:#FFC233;}
+  .hero{padding-top:14px;padding-bottom:14px;}
+  .hero h2{font-size:24px;}
+  .hero p{margin:4px 0 0;}
+  .card-footer{flex-wrap:wrap;}
+  .card-footer .btn-whatsapp{width:100%;justify-content:center;min-height:42px;font-size:12px;box-sizing:border-box;background:#128C4A;}
+  @media (max-width:520px){.card-footer .btn-whatsapp{padding:8px 4px;font-size:11.5px;} .card-footer .btn-whatsapp svg{display:none;}}
+  .flotante.fuera{visibility:hidden;}
+  .volver{display:block;max-width:1280px;margin:0 auto;padding:14px 16px;color:#fff;font-family:var(--font-body);font-size:14px;}
 </style>
 </head>
 <body>
@@ -212,14 +254,36 @@
     </div>
   </header>
 
-  <div class="info-strip">
-    <div class="info-strip-inner">
-      <span>Entrega en 3–4 semanas</span>
-      <span>Emitimos boleta</span>
-      <span>Pago por Yape o transferencia</span>
-    </div>
-  </div>
+  <section class="lp" id="opinar" hidden>
+    <h2>¿Cómo te fue con tu compra?</h2>
+    <div class="estrellas-input" id="estrellasInput" role="group" aria-label="Tu calificación"></div>
+    <input class="campo" id="opNombre" placeholder="Tu nombre">
+    <textarea class="campo" id="opTexto" rows="4" placeholder="Cuéntanos qué te pareció"></textarea>
+    <button type="button" class="btn-main btn-wsp" id="opEnviar">Enviar mi reseña por WhatsApp</button>
+    <p id="opAviso" role="status"></p>
+  </section>
 
+  <section class="lp hero">
+    <div class="kicker" id="kicker" hidden></div>
+    <h2>Separa tu auto a escala con solo el 20%</h2>
+    <p>No pagas aduana ni haces trámites. Fácil y seguro con nosotros.</p>
+  </section>
+
+  <section class="lp" id="seleccion">
+    <h2 id="tituloSeleccion">Modelos destacados</h2>
+    <div class="chips" id="chipsSel"></div>
+    <div id="gridSel" class="grid"></div>
+    <p id="selVacia">Cargando modelos...</p>
+  </section>
+
+  <section class="lp" id="secTodos">
+    <h2>¿Buscas otro modelo?</h2>
+    <p>Busca el modelo que desees entre más de 10 mil productos.</p>
+    <a class="btn-main" href="?ver=todos">Ver todos los modelos</a>
+  </section>
+
+  <div id="catalogo" hidden>
+  <a class="volver" href="./">&larr; Volver al inicio</a>
   <div class="toolbar">
     <div class="toolbar-inner">
       <input type="search" id="searchInput" placeholder="Buscar por nombre, marca o modelo...">
@@ -248,18 +312,105 @@
       <button id="pagerNext" type="button" class="pager-btn">Siguiente &rarr;</button>
     </div>
   </main>
+  </div>
+
+  <section class="lp">
+    <h2>Cómo separar</h2>
+    <ol class="steps">
+      <li>En el auto que te guste, toca <b>Separar</b>.</li>
+      <li id="pasoCierre">Pagas el 20% por Plin o transferencia.</li>
+      <li>Cuando llega al Perú (3 a 4 semanas), pagas el 80% y te lo enviamos.</li>
+    </ol>
+  </section>
+
+  <section class="lp" id="secVideo" hidden>
+    <h2>Así llegan los pedidos</h2>
+    <div id="cajaVideo"></div>
+  </section>
+
+  <section class="lp" id="secResenas" hidden>
+    <h2>Lo que dicen nuestros clientes</h2>
+    <p class="promedio" id="promedio"></p>
+    <div class="resenas" id="listaResenas"></div>
+  </section>
+
+  <section class="lp" id="secCapturas" hidden>
+    <h2>Mensajes de clientes</h2>
+    <div class="capturas" id="listaCapturas"></div>
+  </section>
+
+  <section class="lp">
+    <h2>Compra con confianza</h2>
+    <div class="trust">
+      <div>Empresa formal<br>RUC 20616130642</div><div>Boleta o factura</div>
+      <div>Sin pagos de aduana</div><div>Envíos a todo el Perú</div>
+    </div>
+    <p id="redes"></p>
+  </section>
+
+  <section class="lp faq">
+    <h2>Garantías</h2>
+    <b>Si llega dañado o no es el que pediste</b><p>Con daño de fábrica comprobado, o distinto a lo acordado, te devolvemos todo lo pagado.</p>
+    <b>Si se retrasa</b><p>Si pasa más de 7 días del plazo máximo (semana 5 en adelante), eliges entre esperar o recibir el reembolso íntegro.</p>
+  </section>
+
+  <section class="lp faq">
+    <h2>Preguntas frecuentes</h2>
+    <b>¿Cuánto demora?</b><p id="faqDemora">De 3 a 4 semanas calendario.</p>
+    <b>¿Tengo que pagar impuestos o aduana?</b><p>No. No pagas aduana ni haces trámites.</p>
+    <b>¿El envío está incluido?</b><p>No. Se envía por Olva, Shalom o Marvisur y el costo lo asume el comprador.</p>
+    <b>¿No encuentras un auto?</b><p>Mándanos una foto por WhatsApp y lo buscamos.</p>
+  </section>
 
   <footer class="site-footer">
     <p><strong>Carros Escala Perú - Catálogo a pedido</strong></p>
+    <p>GRUPO MARPE E.I.R.L. · RUC 20616130642</p>
     <p>📞 Contacto: 970 667 052</p>
-    <p>🚚 Envíos a todo el Perú</p>
-    <a class="footer-whatsapp" href="https://wa.me/51970667052" target="_blank" rel="noopener noreferrer">
-      <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"></path><path d="M12.041 21.785h-.004a9.706 9.706 0 01-4.949-1.354l-.355-.21-3.68.967.982-3.588-.231-.367a9.72 9.72 0 01-1.487-5.171c.002-5.363 4.365-9.727 9.729-9.727 2.598 0 5.041 1.014 6.878 2.853 1.836 1.84 2.847 4.283 2.846 6.883-.002 5.362-4.365 9.716-9.729 9.716zm8.234-17.966A11.647 11.647 0 0012.041.9C5.505.9.184 6.219.182 12.756a11.783 11.783 0 001.585 5.902L0 24l5.474-1.612a11.79 11.79 0 005.567 1.418h.005c6.535 0 11.856-5.32 11.858-11.857a11.86 11.86 0 00-3.629-8.13z"></path></svg>
-      Cotizar por WhatsApp
-    </a>
   </footer>
 
+  <a class="flotante" data-cta target="_blank" rel="noopener">Separar por WhatsApp</a>
+
 <script>
+  // ====== CONFIGURACIÓN: cambia solo esto en cada lote ======
+  const CONFIG = {
+    fechaCierre: '',     // ej. '15 de enero'
+    adelantoPct: 20,
+    pixelId: '',         // ID del píxel de Meta (solo números)
+    redes: {},           // ej. {Instagram:'https://...', TikTok:'https://...'}
+    video: '',           // link de YouTube o archivo, ej. 'unboxing.mp4'
+    capturas: [],        // ej. ['capturas/1.jpg', 'capturas/2.jpg'] (tapa números y apellidos)
+    resenas: [           // solo reseñas reales. Copia una línea por cliente y quita las //
+      // {nombre: 'Nombre del cliente', estrellas: 5, texto: 'Lo que te escribió'},
+    ],
+    precioMaxSeleccion: 500,
+    // Tus 20: [código, escala, parecido]. Si el código ya no está en la hoja (o pasa
+    // del precio máximo), entra solo otro modelo de la misma escala que coincida.
+    seleccion: [
+      ['LSHEL031', '1:5', /HELMET.*HAMILTON/i],
+      ['LSHEL030', '1:5', /HELMET.*LECLERC/i],
+      ['5HF258', '1:5', /HELMET.*ANTONELLI/i],
+      ['18-16817H', '1:18', /FERRARI \| F1/i],
+      ['S9378', '1:43', /F1.*NORRIS/i],
+      ['S9367', '1:43', /F1.*COLAPINTO/i],
+      ['F1BRACOL001-51589', '1:43', /F1.*AYRTON SENNA/i],
+      ['F1BRACOL008-24485', '1:43', /F1.*AYRTON SENNA/i],
+      ['18-16022R', '1:18', /^FERRARI \| (?!F1)/i],
+      ['18-16020L', '1:18', /^FERRARI \| (?!F1)/i],
+      ['18-36057R', '1:43', /^FERRARI \| (?!F1)/i],
+      ['750044', '1:43', /^PORSCHE \| 911/i],
+      ['LEGT43-26DTM29', '1:43', /^PORSCHE \| 911/i],
+      ['1804310', '1:18', /SKYLINE|SILVIA|NSX|RX-7/i],
+      ['4318201', '1:43', /SKYLINE|SILVIA|NSX|RX-7/i],
+      ['1807608', '1:18', /SUPRA/i],
+      ['31459W', '1:18', /^LAMBORGHINI \|/i],
+      ['9332911314R00-32911', '1:24', /BACK TO THE FUTURE|FAST & FURIOUS|JAMES BOND/i],
+      ['AHVAL018', '1:18', /VALENTINO ROSSI/i],
+      ['AHVAL029', '1:18', /VALENTINO ROSSI/i]
+    ],
+    pixelId: '',         // ID del píxel de Meta
+    redes: {}            // ej. {Instagram:'https://...', TikTok:'https://...'}
+  };
+  // ==========================================================
   let PRODUCTOS = [];
   // Reemplaza esto por la URL de tu Worker una vez que lo despliegues
   // (ver worker_proxy.js). Ni el Sheet ni el proveedor quedan visibles
@@ -349,7 +500,7 @@
 
     const marcas = [...new Set(
       PRODUCTOS.map(p => marcaReal(p)).filter(Boolean)
-    )].sort((a, b) => a.localeCompare(b));
+    )].filter(m => !['CATALOGO','CHANGE'].includes(m.toUpperCase())).sort((a, b) => a.localeCompare(b));
 
     for(const marca of marcas){
       const opt = document.createElement('option');
@@ -432,20 +583,27 @@
     footer.className = 'card-footer';
     const precio = document.createElement('span');
     precio.className = 'card-price';
-    precio.textContent = p.Precio ? `S/ ${String(p.Precio).replace('.', ',')}` : '';
+    precio.textContent = textoPrecio(p);
     footer.appendChild(precio);
+    const adelanto = montoAdelanto(p);
+    if(adelanto){
+      const a = document.createElement('span');
+      a.className = 'card-adelanto';
+      a.textContent = `Separas con ${adelanto}`;
+      footer.appendChild(a);
+    }
 
-    const mensaje = `Hola, quisiera cotizar este producto: ${p.Nombre || ''}`;
+    const mensaje = `Hola, quiero separar: ${p.Nombre || ''} | ${p.Escala || ''} | ${textoPrecio(p)}${p.SKU ? ' | Código ' + p.SKU : ''}${adelanto ? ' | Adelanto ' + adelanto : ''}`;
     const waLink = document.createElement('a');
     waLink.className = 'btn-whatsapp';
     waLink.href = `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(mensaje)}`;
     waLink.target = '_blank';
     waLink.rel = 'noopener noreferrer';
-    waLink.setAttribute('aria-label', 'Cotizar por WhatsApp');
-    waLink.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"></path><path d="M12.041 21.785h-.004a9.706 9.706 0 01-4.949-1.354l-.355-.21-3.68.967.982-3.588-.231-.367a9.72 9.72 0 01-1.487-5.171c.002-5.363 4.365-9.727 9.729-9.727 2.598 0 5.041 1.014 6.878 2.853 1.836 1.84 2.847 4.283 2.846 6.883-.002 5.362-4.365 9.716-9.729 9.716zm8.234-17.966A11.647 11.647 0 0012.041.9C5.505.9.184 6.219.182 12.756a11.783 11.783 0 001.585 5.902L0 24l5.474-1.612a11.79 11.79 0 005.567 1.418h.005c6.535 0 11.856-5.32 11.858-11.857a11.86 11.86 0 00-3.629-8.13z"></path></svg><span class="btn-whatsapp-label">Cotizar</span>';
+    waLink.setAttribute('aria-label', 'Separar por WhatsApp');
+    waLink.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"></path><path d="M12.041 21.785h-.004a9.706 9.706 0 01-4.949-1.354l-.355-.21-3.68.967.982-3.588-.231-.367a9.72 9.72 0 01-1.487-5.171c.002-5.363 4.365-9.727 9.729-9.727 2.598 0 5.041 1.014 6.878 2.853 1.836 1.84 2.847 4.283 2.846 6.883-.002 5.362-4.365 9.716-9.729 9.716zm8.234-17.966A11.647 11.647 0 0012.041.9C5.505.9.184 6.219.182 12.756a11.783 11.783 0 001.585 5.902L0 24l5.474-1.612a11.79 11.79 0 005.567 1.418h.005c6.535 0 11.856-5.32 11.858-11.857a11.86 11.86 0 00-3.629-8.13z"></path></svg><span>Separar por WhatsApp</span>';
     // Si la tarjeta entera es un <a> (porque hay URL_Producto), evita que el click
     // en el botón de WhatsApp también dispare la navegación de la tarjeta.
-    waLink.addEventListener('click', (e) => e.stopPropagation());
+    waLink.addEventListener('click', (e) => { e.stopPropagation(); if(window.fbq) fbq('track','Lead',{content_name:p.Nombre}); });
     footer.appendChild(waLink);
 
     el.appendChild(footer);
@@ -514,7 +672,7 @@
   // descripción contiene "f1" (ej. "F1", "F1-2023", "F1team").
   function esF1(p){
     const nombre = normalizar(p.Nombre || '');
-    return nombre.split(/\s+/).some(palabra => palabra.includes('f1'));
+    return /(^|[^a-z0-9])f1($|[^a-z0-9])/.test(nombre);
   }
 
   function render(){
@@ -525,9 +683,12 @@
     let filtrados = PRODUCTOS.filter(p =>
       coincideBusqueda(p, termino) &&
       (!escala || (p.Escala || '') === escala) &&
-      (!marca || (marca === 'F1' ? esF1(p) : marcaReal(p) === marca))
+      (!marca || (marca === 'F1' ? esF1(p) : marcaReal(p) === marca)) &&
+      (!categoria || CATEGORIAS[categoria](p))
     );
     filtrados = ordenar(filtrados, sortSelect.value);
+    // En una categoría, sin otro orden elegido, van primero los modelos más recientes
+    if(categoria && (!sortSelect.value || sortSelect.selectedIndex === 0)) filtrados.sort((a, b) => anio(b) - anio(a));
 
     const totalPaginas = Math.max(1, Math.ceil(filtrados.length / PRODUCTOS_POR_PAGINA));
     if(paginaActual > totalPaginas) paginaActual = totalPaginas;
@@ -623,7 +784,210 @@
         Imagen_URL: obtener(fila, 'imagen_url'),
         URL_Producto: obtener(fila, 'url_producto'),
       }))
+      .map(p => ({ ...p, Nombre: p.Nombre.replace(/\s*Our Exclusive\s*$/i, '') }))
       .filter(p => p.Nombre);
+  }
+
+  const JDM = ['NISSAN','TOYOTA','HONDA','MAZDA','SUBARU','MITSUBISHI'];
+  const CATEGORIAS = {
+    F1: esF1,
+    Ferrari: p => marcaReal(p).toUpperCase() === 'FERRARI',
+    Porsche: p => marcaReal(p).toUpperCase() === 'PORSCHE',
+    JDM: p => JDM.includes(marcaReal(p).toUpperCase()),
+    Rally: p => /rally/i.test(p.Nombre),
+    Solido: p => /solido/i.test(p.Trademark || p.Marca)
+  };
+  const params = new URLSearchParams(location.search);
+  const catURL = Object.keys(CATEGORIAS).find(c => c.toLowerCase() === (params.get('cat') || '').toLowerCase()) || '';
+  let categoria = '';
+
+  function textoPrecio(p){
+    const n = numeroPrecio(p.Precio);
+    return n > 0 ? 'S/ ' + n.toFixed(2).replace('.', ',') : '';
+  }
+
+  const anio = p => Math.max(0, ...(p.Nombre.match(/\b20\d\d\b/g) || []).map(Number));
+  const EXCLUIR = /damage|decals?\b|figure|accessor|keyring|puzzle|car not included|dirty|no box/i;
+
+  function montoAdelanto(p){
+    const n = numeroPrecio(p.Precio);
+    return n > 0 && CONFIG.adelantoPct ? 'S/ ' + (n * CONFIG.adelantoPct / 100).toFixed(2).replace('.', ',') : '';
+  }
+
+  const MOTOS = /^(DUCATI|YAMAHA|KAWASAKI|KTM|APRILIA|HARLEY|VESPA|PIAGGIO|LAMBRETTA|MV|CAGIVA|GILERA|MOTO|BENELLI|HUSQVARNA|TRIUMPH)\b/i;
+  const SPORT = /^(FERRARI|LAMBORGHINI|PORSCHE|MCLAREN|BUGATTI|MASERATI|ASTON|PAGANI|KOENIGSEGG|ALPINE|LOTUS)\b|SKYLINE|SUPRA|RX-7|NSX|GT-R|SILVIA|CORVETTE|MUSTANG|CAMARO|AMG|\bBMW \| M\d/i;
+  const ES_MOTO = p => MOTOS.test(p.Nombre) || /\b(GSX|KATANA|HAYABUSA|V-STROM|CBR|CRF|YZF|SCOOTER)/i.test(p.Nombre);
+  const esRally = p => /rally|\bWRC\b/i.test(p.Nombre);
+  // Auto de calle: ni F1, ni casco, ni moto, ni versión de carrera
+  const deCalle = p => !esF1(p) && !esRally(p) && !ES_MOTO(p) && !/\bPCS\b/i.test(p.Nombre) &&
+    !/helmet|casco|\bteam\b|\bN \d+|\bGP\b|le mans|racing|winner|\bDTM\b/i.test(p.Nombre);
+  const anioAuto = p => Number((p.Nombre.match(/\b(19|20)\d\d\b/) || [0])[0]);
+  // Fuera de los destacados: camiones, militares, buses, catálogos y similares
+  const NO_AUTO = /truck|tractor|tank\b|military|bus\b|minibus|ambulance|fire engine|pompiers|trailer|catalog|transporter|\bvan\b|sidecar/i;
+  const DESTACADOS = {
+    'F1': esF1,
+    'Autos de calle': p => deCalle(p) && anioAuto(p) > 1985 && !SPORT.test(p.Nombre),
+    'Rally': p => esRally(p) && !ES_MOTO(p) && !/helmet|casco/i.test(p.Nombre),
+    'Deportivos': p => deCalle(p) && anioAuto(p) > 1985 && SPORT.test(p.Nombre),
+    'Clásicos': p => deCalle(p) && anioAuto(p) > 0 && anioAuto(p) <= 1980
+  };
+  let catDestacada = '';
+
+  function seleccion(){
+    const apto = p => p.Imagen_URL && numeroPrecio(p.Precio) > 0 &&
+      numeroPrecio(p.Precio) <= CONFIG.precioMaxSeleccion && !EXCLUIR.test(p.Nombre);
+    const aptos = PRODUCTOS.filter(apto).sort((a, b) => anio(b) - anio(a));
+    if(catDestacada){
+      // Hasta 20 de la categoría, máximo 3 por marca para que haya variedad
+      const porMarca = {}, vistos = new Set();
+      return aptos.filter(DESTACADOS[catDestacada]).filter(p => {
+        if(NO_AUTO.test(p.Nombre) || !/^1:(18|24|43)$/.test(p.Escala) && !(catDestacada === 'F1' && p.Escala === '1:5')) return false;
+        // Un solo color por modelo
+        const modelo = p.Nombre.replace(/\|[^|]*$/, '').trim();
+        if(vistos.has(modelo)) return false;
+        vistos.add(modelo);
+        const m = marcaReal(p);
+        porMarca[m] = (porMarca[m] || 0) + 1;
+        return porMarca[m] <= (catDestacada === 'F1' ? 6 : 3);
+      }).slice(0, 20);
+    }
+    const porSku = new Map(aptos.map(p => [p.SKU, p]));
+    // Primero se reservan los códigos que siguen disponibles, luego se cubren los huecos
+    const usados = new Set(CONFIG.seleccion.filter(([sku]) => porSku.has(sku)).map(([sku]) => sku));
+    return CONFIG.seleccion.map(([sku, escala, parecido]) => {
+      if(porSku.has(sku)) return porSku.get(sku);
+      const r = aptos.find(p => !usados.has(p.SKU) && p.Escala === escala && parecido.test(p.Nombre));
+      if(r) usados.add(r.SKU);
+      return r;
+    }).filter(Boolean);
+  }
+
+  function renderSeleccion(){
+    const caja = document.getElementById('chipsSel');
+    caja.innerHTML = '';
+    Object.keys(DESTACADOS).forEach(c => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'chip'; b.textContent = c;
+      b.setAttribute('aria-pressed', String(c === catDestacada));
+      b.addEventListener('click', () => { catDestacada = c === catDestacada ? '' : c; renderSeleccion(); });
+      caja.appendChild(b);
+    });
+    const g = document.getElementById('gridSel');
+    const lista = PRODUCTOS.length ? seleccion() : [];
+    g.innerHTML = '';
+    lista.forEach(p => g.appendChild(crearTarjeta(p)));
+    const vacia = document.getElementById('selVacia');
+    vacia.hidden = lista.length > 0;
+    vacia.textContent = cargando ? 'Cargando modelos...' : 'No pudimos mostrar modelos aquí. Revisa el catálogo completo o escríbenos.';
+  }
+
+  function verTodos(c){
+    categoria = c || '';
+    document.querySelectorAll('.lp, .flotante').forEach(x => x.hidden = true);
+    document.getElementById('catalogo').hidden = false;
+    paginaActual = 1;
+    render();
+    window.scrollTo(0, 0);
+  }
+
+  function iniciarPreventa(){
+    if(CONFIG.fechaCierre){
+      const k = document.getElementById('kicker');
+      k.textContent = `PEDIDOS HASTA EL ${CONFIG.fechaCierre.toUpperCase()}`;
+      k.hidden = false;
+      document.getElementById('faqDemora').textContent = `De 3 a 4 semanas calendario desde el ${CONFIG.fechaCierre}.`;
+    }
+    iniciarContenido();
+    const redes = document.getElementById('redes');
+    Object.entries(CONFIG.redes).forEach(([nombre, url]) => {
+      const a = document.createElement('a');
+      a.href = url; a.textContent = nombre; a.target = '_blank'; a.rel = 'noopener';
+      a.style.marginRight = '16px';
+      redes.appendChild(a);
+    });
+    if(CONFIG.pixelId){
+      !function(f,b,e,v,n,t,x){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;x=b.getElementsByTagName(e)[0];x.parentNode.insertBefore(t,x)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+      fbq('init', CONFIG.pixelId);
+      fbq('track', 'PageView');
+    }
+  }
+
+  function enlaceWsp(texto){
+    return `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(texto)}`;
+  }
+
+  const estrellas = n => '★'.repeat(n) + '☆'.repeat(5 - n);
+
+  function iniciarContenido(){
+    document.querySelectorAll('[data-cta]').forEach(a => {
+      a.href = enlaceWsp('Hola, quiero separar un auto a escala.');
+      a.addEventListener('click', () => { if(window.fbq) fbq('track', 'Contact'); });
+    });
+
+    if(CONFIG.video){
+      const yt = CONFIG.video.match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/);
+      const v = document.createElement(yt ? 'iframe' : 'video');
+      if(yt){ v.src = 'https://www.youtube.com/embed/' + yt[1]; v.allowFullscreen = true; v.title = 'Video de pedidos'; }
+      else { v.src = CONFIG.video; v.controls = true; v.muted = true; v.playsInline = true; v.preload = 'metadata'; }
+      document.getElementById('cajaVideo').appendChild(v);
+      document.getElementById('secVideo').hidden = false;
+    }
+
+    if(CONFIG.capturas.length){
+      CONFIG.capturas.forEach(src => {
+        const img = document.createElement('img');
+        img.src = src; img.loading = 'lazy'; img.alt = 'Mensaje de un cliente';
+        document.getElementById('listaCapturas').appendChild(img);
+      });
+      document.getElementById('secCapturas').hidden = false;
+    }
+
+    const lista = CONFIG.resenas.filter(r => r.estrellas >= 1 && r.estrellas <= 5);
+    if(lista.length){
+      const prom = lista.reduce((t, r) => t + r.estrellas, 0) / lista.length;
+      const cab = document.getElementById('promedio');
+      cab.innerHTML = `<span class="stars">${estrellas(Math.round(prom))}</span> `;
+      cab.append(`${prom.toFixed(1).replace('.', ',')} de 5 · ${lista.length} ${lista.length === 1 ? 'reseña' : 'reseñas'}`);
+      lista.forEach(r => {
+        const d = document.createElement('div'); d.className = 'resena';
+        const e = document.createElement('div'); e.className = 'stars'; e.textContent = estrellas(r.estrellas);
+        const t = document.createElement('p'); t.textContent = r.texto;
+        const n = document.createElement('b'); n.textContent = r.nombre;
+        d.append(e, t, n);
+        document.getElementById('listaResenas').appendChild(d);
+      });
+      document.getElementById('secResenas').hidden = false;
+    }
+
+    // Formulario para tus clientes: se abre con ?opinar
+    if(params.has('opinar')){
+      document.querySelectorAll('.lp, .flotante').forEach(x => x.hidden = true);
+      document.getElementById('opinar').hidden = false;
+      let nota = 0;
+      const caja = document.getElementById('estrellasInput');
+      for(let i = 1; i <= 5; i++){
+        const b = document.createElement('button');
+        b.type = 'button'; b.textContent = '★'; b.setAttribute('aria-label', i + ' de 5');
+        b.addEventListener('click', () => {
+          nota = i;
+          [...caja.children].forEach((x, j) => x.classList.toggle('on', j < i));
+        });
+        caja.appendChild(b);
+      }
+      document.getElementById('opEnviar').addEventListener('click', () => {
+        const nombre = document.getElementById('opNombre').value.trim();
+        const texto = document.getElementById('opTexto').value.trim();
+        const aviso = document.getElementById('opAviso');
+        if(!nota || !nombre || !texto){ aviso.textContent = 'Marca las estrellas y escribe tu nombre y tu opinión.'; return; }
+        aviso.textContent = 'Se abre WhatsApp: toca enviar para que nos llegue.';
+        window.open(enlaceWsp(`Mi reseña: ${estrellas(nota)} (${nota}/5)\n${texto}\n- ${nombre}\nAutorizo publicarla en su página.`), '_blank');
+      });
+    }
+  }
+
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(([e]) => document.querySelector('.flotante').classList.toggle('fuera', e.isIntersecting))
+      .observe(document.getElementById('secTodos'));
   }
 
   async function cargarDesdeSheet(){
@@ -648,6 +1012,10 @@
     } finally {
       cargando = false;
       render();
+      renderSeleccion();
+      // Enlaces para anuncios: ?cat=f1, ?cat=solido, ?ver=todos, ?q=skyline
+      if(params.get('q')) searchInput.value = params.get('q');
+      if(!params.has('opinar') && (catURL || params.get('q') || params.get('ver') === 'todos')) verTodos(catURL);
     }
   }
 
@@ -659,7 +1027,9 @@
   sortSelect.addEventListener('change', () => { paginaActual = 1; render(); });
   pagerPrev.addEventListener('click', () => irAPagina(paginaActual - 1));
   pagerNext.addEventListener('click', () => irAPagina(paginaActual + 1));
+  iniciarPreventa();
   render();
+  renderSeleccion();
   cargarDesdeSheet();
 </script>
 </body>
