@@ -221,7 +221,8 @@
   .btn-whatsapp{background:#C50500;}
   .btn-wsp{background:#128C4A;text-decoration:none;}
   a.btn-alt,a.btn-main{text-decoration:none;}
-  .flotante{position:fixed;right:12px;bottom:12px;z-index:50;background:#128C4A;color:#fff;font-family:var(--font-body);font-weight:700;font-size:14px;padding:14px 18px;border-radius:28px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.5);}
+  .flotante{position:fixed;right:14px;bottom:14px;z-index:50;width:52px;height:52px;border-radius:50%;background:#25D366;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,.5);}
+  .flotante svg{width:28px;height:28px;}
   body{padding-bottom:64px;}
   .card-adelanto{width:100%;font-size:12px;color:var(--silver);font-family:var(--font-body);}
   #cajaVideo iframe,#cajaVideo video{width:100%;max-width:420px;aspect-ratio:9/16;border:0;border-radius:9px;display:block;background:#000;}
@@ -368,7 +369,7 @@
     <p>📞 Contacto: 970 667 052</p>
   </footer>
 
-  <a class="flotante" data-cta target="_blank" rel="noopener">Separar por WhatsApp</a>
+  <a class="flotante" data-cta target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"></path><path d="M12.041 21.785h-.004a9.706 9.706 0 01-4.949-1.354l-.355-.21-3.68.967.982-3.588-.231-.367a9.72 9.72 0 01-1.487-5.171c.002-5.363 4.365-9.727 9.729-9.727 2.598 0 5.041 1.014 6.878 2.853 1.836 1.84 2.847 4.283 2.846 6.883-.002 5.362-4.365 9.716-9.729 9.716zm8.234-17.966A11.647 11.647 0 0012.041.9C5.505.9.184 6.219.182 12.756a11.783 11.783 0 001.585 5.902L0 24l5.474-1.612a11.79 11.79 0 005.567 1.418h.005c6.535 0 11.856-5.32 11.858-11.857a11.86 11.86 0 00-3.629-8.13z"></path></svg></a>
 
 <script>
   // ====== CONFIGURACIÓN: cambia solo esto en cada lote ======
@@ -382,6 +383,8 @@
     resenas: [           // solo reseñas reales. Copia una línea por cliente y quita las //
       // {nombre: 'Nombre del cliente', estrellas: 5, texto: 'Lo que te escribió'},
     ],
+    gananciaMinima: 50,  // S/ mínimos de ganancia por auto (sin IGV). 0 = precios de la hoja tal cual.
+                         // Si algún día pones este mínimo en tu hoja, deja aquí 0.
     precioMaxSeleccion: 500,
     // Tus 20: [código, escala, parecido]. Si el código ya no está en la hoja (o pasa
     // del precio máximo), entra solo otro modelo de la misma escala que coincida.
@@ -759,6 +762,15 @@
     return filas.filter(f => f.some(v => v !== ''));
   }
 
+  // La hoja ya trae costo x 1,45 x 1,18 (IGV). Si ese 45% es menos que la
+  // ganancia mínima, sube el precio. Nunca baja ningún precio.
+  function ajustarPrecio(precio){
+    const n = numeroPrecio(precio);
+    if(!(n > 0) || !CONFIG.gananciaMinima) return precio;
+    const costo = n / (1.45 * 1.18);
+    return Math.max(n, (costo + CONFIG.gananciaMinima) * 1.18).toFixed(2);
+  }
+
   function csvAProductos(texto){
     const filas = parseCSV(texto);
     if(filas.length < 2) return [];
@@ -785,7 +797,8 @@
         URL_Producto: obtener(fila, 'url_producto'),
       }))
       .map(p => ({ ...p, Nombre: p.Nombre.replace(/\s*Our Exclusive\s*$/i, '') }))
-      .filter(p => p.Nombre);
+      .filter(p => p.Nombre)
+      .map(p => ({ ...p, Precio: ajustarPrecio(p.Precio) }));
   }
 
   const JDM = ['NISSAN','TOYOTA','HONDA','MAZDA','SUBARU','MITSUBISHI'];
