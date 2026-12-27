@@ -438,6 +438,9 @@
   .logo-inicio img{max-width:100%;max-height:100%;}
   .logo-inicio:active{transform:scale(.95);}
   .directo .lp:not(#opinar),.directo .flotante,.directo .todos-fijo{display:none !important;}
+  .aviso-llega{margin:8px 0 14px;font:500 14px/1.4 var(--font-body);color:#4c5f56;}
+  .aviso-llega b{font-weight:700;color:var(--verde);}
+  .toolbar .aviso-llega{grid-column:1/-1;flex-basis:100%;width:100%;margin:4px 0 0;font-size:13px;}
 </style>
 </head>
 <body>
@@ -470,7 +473,7 @@
   <section class="lp hero">
     <div class="hero-texto">
       <div class="kicker" id="kicker" hidden></div>
-      <h2>Autos a escala de colección, por pedido</h2>
+      <h2>Autos a escala de colección a pedido</h2>
       <p>Separas tu modelo con el 20% y nosotros hacemos la importación. No pagas aduana ni haces trámites.</p>
       <a class="boton" href="#seleccion">Ver los modelos</a>
     </div>
@@ -481,13 +484,14 @@
     <ol>
       <li>Toca <b>Separar</b> en el auto que te guste.</li>
       <li id="pasoCierre">Pagas el 20% por Plin o transferencia.</li>
-      <li>Llega al Perú en 3 a 4 semanas.</li>
-      <li>Pagas el 80% y te lo enviamos.</li>
+      <li>Llega al Perú el <span class="f-llega">20 de febrero</span>*.</li>
+      <li>Te enviamos un video para que corrobores el estado de tu auto, te lo enviamos y pagas el restante.</li>
     </ol>
   </section>
 
   <section class="lp" id="seleccion">
     <h2 id="tituloSeleccion">Modelos destacados</h2>
+    <p class="aviso-llega">Llega el <b class="f-llega">20 de febrero</b>*</p>
     <div class="chips" id="chipsSel"></div>
     <div id="gridSel" class="grid"></div>
     <p id="selVacia">Cargando modelos...</p>
@@ -524,6 +528,7 @@
       </select>
       <span id="counter" class="counter">0 productos</span>
       <button type="button" id="quitarBusqueda" class="quitar" hidden></button>
+      <p class="aviso-llega">Llega el <b class="f-llega">20 de febrero</b>*</p>
     </div>
   </div>
 
@@ -577,12 +582,12 @@
   <section class="lp faq">
     <h2>Garantías</h2>
     <b>Si llega dañado o no es el que pediste</b><p>Con daño de fábrica comprobado, o distinto a lo acordado, te devolvemos todo lo pagado.</p>
-    <b>Si se retrasa</b><p>Si pasa más de 7 días del plazo máximo (semana 5 en adelante), eliges entre esperar o recibir el reembolso íntegro.</p>
+    <b>Si se retrasa</b><p>Si no llega como máximo hasta el <span class="f-reembolso">28 de febrero</span>, te devolvemos tu dinero.</p>
   </section>
 
   <section class="lp faq" id="preguntas">
     <h2>Preguntas frecuentes</h2>
-    <b>¿Cuánto demora?</b><p id="faqDemora">De 3 a 4 semanas calendario.</p>
+    <b>¿Cuánto demora?</b><p id="faqDemora">Si separas hasta el <span class="f-limite">31 de enero</span>, llega al Perú el <span class="f-llega">20 de febrero</span>*.</p>
     <b>¿Tengo que pagar impuestos o aduana?</b><p>No. No pagas aduana ni haces trámites.</p>
     <b>¿El envío está incluido?</b><p>No. Se envía por Olva, Shalom o Marvisur y el costo lo asume el comprador.</p>
     <b>¿No encuentras un auto?</b><p>Mándanos una foto por WhatsApp y lo buscamos.</p>
@@ -592,6 +597,7 @@
     <p><strong>Carros Escala Perú - Catálogo a pedido</strong></p>
     <p>GRUPO MARPE E.I.R.L. · RUC 20616130642</p>
     <p>📞 Contacto: 970 667 052</p>
+    <p class="nota-fecha">* Si no llega como máximo hasta el <span class="f-reembolso">28 de febrero</span>, te devolvemos tu dinero.</p>
   </footer>
 
   <a class="flotante" data-cta target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"></path><path d="M12.041 21.785h-.004a9.706 9.706 0 01-4.949-1.354l-.355-.21-3.68.967.982-3.588-.231-.367a9.72 9.72 0 01-1.487-5.171c.002-5.363 4.365-9.727 9.729-9.727 2.598 0 5.041 1.014 6.878 2.853 1.836 1.84 2.847 4.283 2.846 6.883-.002 5.362-4.365 9.716-9.729 9.716zm8.234-17.966A11.647 11.647 0 0012.041.9C5.505.9.184 6.219.182 12.756a11.783 11.783 0 001.585 5.902L0 24l5.474-1.612a11.79 11.79 0 005.567 1.418h.005c6.535 0 11.856-5.32 11.858-11.857a11.86 11.86 0 00-3.629-8.13z"></path></svg></a>
@@ -600,7 +606,9 @@
 <script>
   // ====== CONFIGURACIÓN: cambia solo esto en cada lote ======
   const CONFIG = {
-    fechaCierre: '',     // ej. '15 de enero'
+    primerCierre: '2027-01', // primer mes que cierra pedidos (año-mes)
+    mesesHastaLlegada: 1, // lo separado hasta fin de enero llega en febrero
+    diaLlegada: 20,      // día en que llega; el reembolso vence el último día de ese mes
     adelantoPct: 20,
     pixelId: '2289850418133157', // ID del píxel de Meta (solo números)
     redes: {},           // ej. {Instagram:'https://...', TikTok:'https://...'}
@@ -827,7 +835,7 @@
       footer.appendChild(a);
     }
 
-    const mensaje = `Hola, quiero separar: ${p.Nombre || ''} | ${p.Escala || ''} | ${textoPrecio(p)}${p.SKU ? ' | Código ' + p.SKU : ''}${adelanto ? ' | Adelanto ' + adelanto : ''}`;
+    const mensaje = `Hola, quiero separar: ${p.Nombre || ''} | ${p.Escala || ''} | ${textoPrecio(p)}${p.SKU ? ' | Código ' + p.SKU : ''}${adelanto ? ' | Separación ' + adelanto : ''}`;
     const waLink = document.createElement('a');
     waLink.className = 'btn-whatsapp';
     waLink.href = `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(mensaje)}`;
@@ -1211,13 +1219,32 @@
     mostrarInicio(y);
   }
 
+  // Cierre: último día de cada mes (hora de Perú). Las fechas se renuevan solas.
+  function iniciarCuenta(){
+    const MESES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+    const PERU = 5 * 3600e3;  // Perú es UTC-5 todo el año
+    const fecha = d => `${d.getUTCDate()} de ${MESES[d.getUTCMonth()]}`;
+    const poner = (sel, texto) => document.querySelectorAll(sel).forEach(x => x.textContent = texto);
+    let mesPintado = -1;
+    const actualizar = () => {
+      const ahora = new Date(Date.now() - PERU);
+      // No hay cierres antes del primero (CONFIG.primerCierre); después, uno cada fin de mes
+      const [pa, pm] = CONFIG.primerCierre.split('-').map(Number);
+      const indice = Math.max(ahora.getUTCFullYear() * 12 + ahora.getUTCMonth(), pa * 12 + pm - 1);
+      const a = Math.floor(indice / 12), m = indice % 12;
+      if(indice !== mesPintado){
+        mesPintado = indice;
+        poner('.f-limite', fecha(new Date(Date.UTC(a, m + 1, 0))));
+        poner('.f-llega', fecha(new Date(Date.UTC(a, m + CONFIG.mesesHastaLlegada, CONFIG.diaLlegada))));
+        poner('.f-reembolso', fecha(new Date(Date.UTC(a, m + CONFIG.mesesHastaLlegada + 1, 0))));
+      }
+    };
+    actualizar();
+    setInterval(actualizar, 60000);
+  }
+
   function iniciarPreventa(){
-    if(CONFIG.fechaCierre){
-      const k = document.getElementById('kicker');
-      k.textContent = `PEDIDOS HASTA EL ${CONFIG.fechaCierre.toUpperCase()}`;
-      k.hidden = false;
-      document.getElementById('faqDemora').textContent = `De 3 a 4 semanas calendario desde el ${CONFIG.fechaCierre}.`;
-    }
+    iniciarCuenta();
     iniciarContenido();
     const redes = document.getElementById('redes');
     Object.entries(CONFIG.redes).forEach(([nombre, url]) => {
