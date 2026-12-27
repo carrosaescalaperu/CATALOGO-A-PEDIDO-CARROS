@@ -441,6 +441,9 @@
   .aviso-llega{margin:8px 0 14px;font:500 14px/1.4 var(--font-body);color:#4c5f56;}
   .aviso-llega b{font-weight:700;color:var(--verde);}
   .toolbar .aviso-llega{grid-column:1/-1;flex-basis:100%;width:100%;margin:4px 0 0;font-size:13px;}
+  .quisiste{margin:10px 0;padding:11px 18px;border:1px solid #b9c5c0;border-radius:999px;background:#fff;color:var(--tinta);font:500 15px var(--font-body);cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.08);}
+  .quisiste b{color:var(--verde);}
+  dialog.buscador .busca-lista li button.quisiste{display:inline-block;width:auto;margin:0 16px 14px;padding:11px 18px;border:1px solid #b9c5c0;border-radius:999px;background:#fff;box-shadow:0 6px 16px rgba(0,0,0,.08);}
 </style>
 </head>
 <body>
@@ -864,6 +867,66 @@
     return palabras.every(palabra => textoCompleto.includes(palabra));
   }
 
+  // "¿Quisiste decir…?": solo cuando la búsqueda no da resultados. Compara con las palabras del catálogo.
+  let vocabulario = null, vocabularioDe = null;
+  function palabrasCatalogo(){
+    if(vocabularioDe === PRODUCTOS) return vocabulario;
+    vocabularioDe = PRODUCTOS;
+    vocabulario = new Map();
+    for(const p of PRODUCTOS){
+      for(const w of normalizar([p.Nombre, p.Marca, p.Trademark].join(' ')).split(/[^a-z]+/)){
+        if(w.length > 2) vocabulario.set(w, (vocabulario.get(w) || 0) + 1);
+      }
+    }
+    return vocabulario;
+  }
+
+  // Letras que hay que cambiar para pasar de una palabra a otra (dos letras invertidas cuentan como una)
+  function distancia(a, b){
+    let antes = [], fila = Array.from({length: b.length + 1}, (_, j) => j);
+    for(let i = 1; i <= a.length; i++){
+      const nueva = [i];
+      for(let j = 1; j <= b.length; j++){
+        nueva[j] = Math.min(fila[j] + 1, nueva[j-1] + 1, fila[j-1] + (a[i-1] === b[j-1] ? 0 : 1));
+        if(i > 1 && j > 1 && a[i-1] === b[j-2] && a[i-2] === b[j-1]) nueva[j] = Math.min(nueva[j], antes[j-2] + 1);
+      }
+      antes = fila; fila = nueva;
+    }
+    return fila[b.length];
+  }
+
+  function sugerencia(termino, cumpleFiltros){
+    const voc = palabrasCatalogo();
+    let cambio = false;
+    const palabras = termino.split(/\s+/).filter(Boolean).map(palabra => {
+      // Números, códigos y palabras cortas o que ya existen se dejan igual
+      if(!/^[a-z]{4,}$/.test(palabra)) return palabra;
+      for(const w of voc.keys()) if(w.includes(palabra)) return palabra;
+      const tope = palabra.length <= 5 ? 1 : 2;
+      let mejor = null, menor = tope + 1, veces = 0;
+      for(const [w, n] of voc){
+        if(Math.abs(w.length - palabra.length) > tope) continue;
+        const d = distancia(palabra, w);
+        if(d < menor || (d === menor && n > veces)){ mejor = w; menor = d; veces = n; }
+      }
+      if(mejor) cambio = true;
+      return mejor || palabra;
+    });
+    const nuevo = palabras.join(' ');
+    return cambio && PRODUCTOS.some(p => coincideBusqueda(p, nuevo) && cumpleFiltros(p)) ? nuevo : '';
+  }
+
+  function botonSugerencia(texto){
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'quisiste';
+    const nombre = document.createElement('b');
+    nombre.textContent = texto.replace(/\b[a-z]/g, c => c.toUpperCase());
+    b.append('¿Quisiste decir ', nombre, '?');
+    b.addEventListener('click', () => { searchInput.value = nombre.textContent; paginaActual = 1; render(); });
+    return b;
+  }
+
   function numeroPrecio(precio){
     let s = String(precio == null ? '' : precio).trim();
     if(!s) return -Infinity;
@@ -922,12 +985,11 @@
     const escala = scaleSelect.value;
     const marca = brandSelect.value;
 
-    let filtrados = PRODUCTOS.filter(p =>
-      coincideBusqueda(p, termino) &&
+    const cumpleFiltros = p =>
       (!escala || (p.Escala || '') === escala) &&
       (!marca || (marca === 'F1' ? esF1(p) : marcaReal(p) === marca)) &&
-      (!categoria || CATEGORIAS[categoria](p))
-    );
+      (!categoria || CATEGORIAS[categoria](p));
+    let filtrados = PRODUCTOS.filter(p => coincideBusqueda(p, termino) && cumpleFiltros(p));
     filtrados = ordenar(filtrados, sortSelect.value);
     // En una categoría, sin otro orden elegido, van primero los modelos más recientes
     if(categoria && (!sortSelect.value || sortSelect.selectedIndex === 0)) filtrados.sort((a, b) => anio(b) - anio(a));
@@ -952,7 +1014,9 @@
       ? 'Cargando...'
       : (filtrados.length === 1 ? '1 producto' : `${filtrados.length} productos`);
 
-    pintarBusqueda(filtrados);
+    const sugerido = !cargando && termino && !filtrados.length ? sugerencia(termino, cumpleFiltros) : '';
+    if(sugerido) emptyState.append(document.createElement('br'), botonSugerencia(sugerido));
+    pintarBusqueda(filtrados, sugerido);
     pager.hidden = filtrados.length <= PRODUCTOS_POR_PAGINA;
     pagerPrev.disabled = paginaActual <= 1;
     pagerNext.disabled = paginaActual >= totalPaginas;
@@ -961,7 +1025,7 @@
 
   // Resultados dentro del buscador flotante
   const buscador = document.querySelector('.buscador');
-  function pintarBusqueda(lista){
+  function pintarBusqueda(lista, sugerido){
     const texto = searchInput.value.trim();
     const quitar = document.getElementById('quitarBusqueda');
     quitar.hidden = !texto;
@@ -974,6 +1038,7 @@
     if(!texto) return;
     if(cargando || !lista.length){
       ul.innerHTML = `<li><p>${cargando ? 'Cargando modelos...' : 'No encontramos ese modelo. Prueba con la marca.'}</p></li>`;
+      if(sugerido) ul.firstElementChild.appendChild(botonSugerencia(sugerido));
       return;
     }
     lista.slice(0, 5).forEach(p => {
