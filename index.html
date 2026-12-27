@@ -1204,6 +1204,7 @@
     document.getElementById('catalogo').hidden = true;
     document.querySelectorAll('[data-oculto]').forEach(x => { x.hidden = false; delete x.dataset.oculto; });
     saltar(y);
+    dispatchEvent(new Event('scroll'));  // recalcula qué botones flotantes se ven
   }
   function volverInicio(y){
     if(location.search || location.hash) history.pushState(null, '', './');
