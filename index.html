@@ -319,6 +319,12 @@
     .menu a+a{border-left:1px solid #262626;}
     body:has(#catalogo:not([hidden])) .header-inner, body:has(#opinar:not([hidden])) .header-inner{padding-bottom:12px;}
   }
+
+  /* Acceso fijo a todo el catálogo, junto al botón de WhatsApp */
+  .todos-fijo{position:fixed;left:14px;right:76px;bottom:14px;z-index:50;height:52px;max-width:340px;margin-inline:auto;display:flex;align-items:center;justify-content:center;background:var(--amarillo);color:var(--tinta);font-weight:800;font-size:16px;box-shadow:0 4px 14px rgba(0,0,0,.4);}
+  .todos-fijo[hidden]{display:none;}
+  .todos-fijo.fuera{visibility:hidden;}
+  .site-footer{padding-bottom:84px;}
 </style>
 </head>
 <body>
@@ -463,6 +469,7 @@
   </footer>
 
   <a class="flotante" data-cta target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"></path><path d="M12.041 21.785h-.004a9.706 9.706 0 01-4.949-1.354l-.355-.21-3.68.967.982-3.588-.231-.367a9.72 9.72 0 01-1.487-5.171c.002-5.363 4.365-9.727 9.729-9.727 2.598 0 5.041 1.014 6.878 2.853 1.836 1.84 2.847 4.283 2.846 6.883-.002 5.362-4.365 9.716-9.729 9.716zm8.234-17.966A11.647 11.647 0 0012.041.9C5.505.9.184 6.219.182 12.756a11.783 11.783 0 001.585 5.902L0 24l5.474-1.612a11.79 11.79 0 005.567 1.418h.005c6.535 0 11.856-5.32 11.858-11.857a11.86 11.86 0 00-3.629-8.13z"></path></svg></a>
+  <a class="todos-fijo" href="?ver=todos">Ver los +10 000 modelos</a>
 
 <script>
   // ====== CONFIGURACIÓN: cambia solo esto en cada lote ======
@@ -989,7 +996,7 @@
 
   function verTodos(c){
     categoria = c || '';
-    document.querySelectorAll('.lp, .flotante').forEach(x => x.hidden = true);
+    document.querySelectorAll('.lp, .flotante, .todos-fijo').forEach(x => x.hidden = true);
     document.getElementById('catalogo').hidden = false;
     paginaActual = 1;
     render();
@@ -1067,7 +1074,7 @@
 
     // Formulario para tus clientes: se abre con ?opinar
     if(params.has('opinar')){
-      document.querySelectorAll('.lp, .flotante').forEach(x => x.hidden = true);
+      document.querySelectorAll('.lp, .flotante, .todos-fijo').forEach(x => x.hidden = true);
       document.getElementById('opinar').hidden = false;
       let nota = 0;
       const caja = document.getElementById('estrellasInput');
@@ -1092,7 +1099,7 @@
   }
 
   if('IntersectionObserver' in window){
-    new IntersectionObserver(([e]) => document.querySelector('.flotante').classList.toggle('fuera', e.isIntersecting))
+    new IntersectionObserver(([e]) => document.querySelectorAll('.flotante, .todos-fijo').forEach(x => x.classList.toggle('fuera', e.isIntersecting)))
       .observe(document.getElementById('secTodos'));
   }
 
