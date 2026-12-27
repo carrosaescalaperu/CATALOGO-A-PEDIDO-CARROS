@@ -333,6 +333,67 @@
   .lupa{grid-row:1;grid-column:3;}
   .hamb nav{position:absolute;left:0;right:0;top:100%;background:#000;border-top:1px solid #262626;display:flex;flex-direction:column;}
   .hamb nav a{color:#fff;padding:16px 20px;border-bottom:1px solid #262626;font-weight:600;font-size:16px;}
+  /* Vista "todos los modelos" */
+  .volver{width:max-content;margin:0 max(8px,calc((100% - 1280px)/2 + 8px));padding:14px 8px;}
+  .toolbar-inner{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:12px 16px 10px;}
+  #searchInput{grid-column:1/-1;font-size:16px;height:48px;box-sizing:border-box;background:#fff;}
+  #scaleSelect,#brandSelect,#sortSelect{width:100%;min-width:0;height:44px;font-size:16px;font-weight:600;padding:0 26px 0 10px;text-overflow:ellipsis;cursor:pointer;-webkit-appearance:none;appearance:none;
+    background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%230e3b2c' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 10px center;}
+  #scaleSelect.activo,#brandSelect.activo,#sortSelect.activo{border-color:var(--verde);box-shadow:inset 0 0 0 1px var(--verde);color:var(--verde);}
+  .counter{grid-column:1/-1;width:auto;margin:0;}
+  @media (min-width:800px){
+    .toolbar-inner{grid-template-columns:minmax(260px,1fr) repeat(3,190px);padding-left:24px;padding-right:24px;}
+    #searchInput{grid-column:auto;height:44px;}
+  }
+  .card-color{margin:0;font:13px/1.3 var(--font-body);color:var(--silver);}
+  body:has(#catalogo:not([hidden])) .lupa{visibility:hidden;}
+
+  /* Barra del catálogo y buscador flotante */
+  .toolbar-inner{grid-template-columns:repeat(3,minmax(0,1fr));}
+  .fila-volver{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px;}
+  .fila-volver .volver{margin:0;padding:10px 4px;width:max-content;}
+  .abrir-busca{display:flex;align-items:center;gap:8px;height:42px;padding:0 18px;border:0;border-radius:21px;background:var(--verde);color:#fff;font:700 15px var(--font-body);cursor:pointer;transition:transform .15s;}
+  .abrir-busca:active{transform:scale(.94);}
+  .quitar{grid-column:1/-1;justify-self:start;border:1px solid var(--verde);background:#fff;color:var(--verde);border-radius:16px;padding:6px 12px;font:600 13px var(--font-body);cursor:pointer;}
+  .quitar[hidden]{display:none;}
+  @media (min-width:800px){ .toolbar-inner{grid-template-columns:repeat(3,190px);justify-content:center;} }
+  .buscador{width:min(620px,calc(100vw - 24px));max-width:none;margin:12vh auto auto;padding:0;border:0;border-radius:18px;background:#fff;color:var(--tinta);box-shadow:0 24px 70px rgba(0,0,0,.45);overflow:hidden;}
+  .buscador::backdrop{background:rgba(5,15,11,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);}
+  .buscador[open]{animation:busca-entra .28s cubic-bezier(.2,.9,.3,1.25);}
+  .buscador[open]::backdrop{animation:busca-fondo .25s ease-out;}
+  @keyframes busca-entra{from{opacity:0;transform:translateY(-14px) scale(.9);}}
+  @keyframes busca-fondo{from{opacity:0;}}
+  @media (max-width:640px){ .buscador{margin-top:max(12px,env(safe-area-inset-top));} }
+  .busca-campo{display:flex;align-items:center;gap:10px;padding:0 12px 0 16px;color:var(--verde);}
+  .busca-campo svg{flex:0 0 auto;width:22px;height:22px;}
+  .busca-campo #searchInput{flex:1;min-width:0;height:60px;border:0;outline:0;background:none;font:500 19px var(--font-body);color:var(--tinta);}
+  .busca-cerrar{border:0;background:var(--gris);border-radius:8px;padding:8px 10px;font:600 13px var(--font-body);color:var(--tinta);cursor:pointer;}
+  .busca-lista{list-style:none;margin:0;padding:0;max-height:40vh;overflow:auto;}
+  .busca-lista li{border-top:1px solid #e6ece9;}
+  .busca-lista button,.busca-lista p{display:flex;align-items:center;gap:12px;width:100%;margin:0;padding:10px 14px;border:0;background:none;text-align:left;font:600 14px/1.25 var(--font-body);color:var(--tinta);}
+  .busca-lista button{cursor:pointer;}
+  .busca-lista button:hover{background:var(--gris);}
+  .busca-lista img{width:56px;height:42px;object-fit:cover;flex:0 0 auto;background:var(--gris);}
+  .busca-lista small{display:block;font-weight:500;color:var(--silver);}
+  .busca-todos{display:block;width:100%;border:0;padding:15px;background:var(--verde);color:#fff;font:700 15px var(--font-body);cursor:pointer;}
+  .busca-todos[hidden]{display:none;}
+  @media (prefers-reduced-motion:reduce){ .buscador[open],.buscador[open]::backdrop{animation:none;} }
+
+  /* Acabado de vidrio líquido */
+  #catalogo .toolbar{background:rgba(238,242,240,.62);-webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);border-bottom:1px solid rgba(255,255,255,.7);box-shadow:0 6px 20px rgba(14,59,44,.08);}
+  #catalogo #scaleSelect,#catalogo #brandSelect,#catalogo #sortSelect{border-radius:22px;border-color:rgba(255,255,255,.9);background-color:rgba(255,255,255,.6);padding-left:14px;box-shadow:inset 0 1px 0 #fff,0 2px 8px rgba(14,59,44,.12);}
+  #catalogo #scaleSelect.activo,#catalogo #brandSelect.activo,#catalogo #sortSelect.activo{border-color:var(--verde);}
+  .abrir-busca,.busca-todos{background:linear-gradient(180deg,rgba(38,112,86,.92),rgba(14,59,44,.92));box-shadow:inset 0 1px 1px rgba(255,255,255,.55),inset 0 -3px 8px rgba(0,0,0,.25),0 6px 16px rgba(14,59,44,.35);}
+  .buscador{border-radius:30px;background:linear-gradient(155deg,rgba(255,255,255,.82),rgba(255,255,255,.55) 45%,rgba(226,240,234,.7));-webkit-backdrop-filter:blur(30px) saturate(190%);backdrop-filter:blur(30px) saturate(190%);box-shadow:inset 0 1.5px 1px #fff,inset 0 -1px 1px rgba(255,255,255,.6),inset 0 0 22px rgba(255,255,255,.35),0 0 0 1px rgba(255,255,255,.35),0 28px 70px rgba(0,0,0,.4);}
+  .buscador::backdrop{background:rgba(5,15,11,.3);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);}
+  .busca-lista li{border-top-color:rgba(14,59,44,.1);}
+  .busca-lista img{border-radius:10px;}
+  .busca-lista button:hover{background:rgba(255,255,255,.6);}
+  .busca-cerrar{border-radius:18px;background:rgba(255,255,255,.65);box-shadow:inset 0 1px 0 #fff,0 2px 8px rgba(14,59,44,.14);}
+  .busca-todos{width:calc(100% - 20px);margin:10px;border-radius:24px;}
+  .buscador[open]{animation:busca-liquido .5s cubic-bezier(.22,1,.36,1);}
+  @keyframes busca-liquido{0%{opacity:0;transform:translateY(-22px) scale(.72,.55);border-radius:60px;}60%{opacity:1;transform:scale(1.025,.98);}80%{transform:scale(.99,1.012);}100%{transform:none;}}
+  @media (prefers-reduced-motion:reduce){ .buscador[open]{animation:none;} }
 </style>
 </head>
 <body>
@@ -394,24 +455,31 @@
     <a class="btn-main" href="?ver=todos">Ver todos los modelos</a>
   </section>
 
+  <dialog class="buscador" aria-label="Buscar modelos">
+    <form method="dialog" class="busca-caja">
+      <div class="busca-campo"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><input type="search" id="searchInput" placeholder="Marca o modelo" enterkeyhint="search" autocomplete="off"><button type="button" class="busca-cerrar">Cerrar</button></div>
+      <ul class="busca-lista"></ul>
+      <button type="submit" class="busca-todos" hidden></button>
+    </form>
+  </dialog>
   <div id="catalogo" hidden>
-  <a class="volver" href="./">&larr; Volver al inicio</a>
   <div class="toolbar">
     <div class="toolbar-inner">
-      <input type="search" id="searchInput" placeholder="Buscar por nombre, marca o modelo...">
-      <select id="scaleSelect">
-        <option value="">Todas las escalas</option>
+      <div class="fila-volver"><a class="volver" href="./">&larr; Volver al inicio</a><button type="button" class="abrir-busca"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><span>Buscar</span></button></div>
+      <select id="scaleSelect" aria-label="Filtrar por escala">
+        <option value="">Escala</option>
       </select>
-      <select id="brandSelect">
-        <option value="">Todas las marcas</option>
+      <select id="brandSelect" aria-label="Filtrar por marca">
+        <option value="">Marca</option>
       </select>
-      <select id="sortSelect">
-        <option value="">Sin ordenar</option>
+      <select id="sortSelect" aria-label="Ordenar">
+        <option value="">Ordenar</option>
         <option value="precio-asc">Precio: menor a mayor</option>
         <option value="precio-desc">Precio: mayor a menor</option>
         <option value="nombre-asc">Nombre: A-Z</option>
       </select>
       <span id="counter" class="counter">0 productos</span>
+      <button type="button" id="quitarBusqueda" class="quitar" hidden></button>
     </div>
   </div>
 
@@ -681,7 +749,13 @@
 
     const titulo = document.createElement('p');
     titulo.className = 'card-title';
-    titulo.textContent = p.Nombre || 'Sin nombre';
+    // "MARCA | modelo | color": título sin repetir la marca y el color en una línea aparte
+    const [marcaNom, modeloNom, ...colorNom] = String(p.Nombre || '').split('|').map(x => x.trim());
+    titulo.textContent = !modeloNom ? (marcaNom || 'Sin nombre')
+      : normalizar(modeloNom).includes(normalizar(marcaNom)) ? modeloNom : `${marcaNom} ${modeloNom}`;
+    const color = document.createElement('p');
+    color.className = 'card-color';
+    color.textContent = colorNom.join(' · ');
 
     const sku = document.createElement('p');
     sku.className = 'card-sku';
@@ -690,6 +764,7 @@
     clickWrap.appendChild(imgWrap);
     body.appendChild(badges);
     body.appendChild(titulo);
+    if(color.textContent) body.appendChild(color);
     if(sku.textContent) body.appendChild(sku);
     clickWrap.appendChild(body);
     el.appendChild(clickWrap);
@@ -825,16 +900,69 @@
       ? 'Cargando...'
       : (filtrados.length === 1 ? '1 producto' : `${filtrados.length} productos`);
 
+    pintarBusqueda(filtrados);
     pager.hidden = filtrados.length <= PRODUCTOS_POR_PAGINA;
     pagerPrev.disabled = paginaActual <= 1;
     pagerNext.disabled = paginaActual >= totalPaginas;
     pagerInfo.textContent = `Página ${paginaActual} de ${totalPaginas}`;
   }
 
+  // Resultados dentro del buscador flotante
+  const buscador = document.querySelector('.buscador');
+  function pintarBusqueda(lista){
+    const texto = searchInput.value.trim();
+    const quitar = document.getElementById('quitarBusqueda');
+    quitar.hidden = !texto;
+    quitar.textContent = `“${texto}”  ✕`;
+    const ul = buscador.querySelector('.busca-lista');
+    const todos = buscador.querySelector('.busca-todos');
+    ul.innerHTML = '';
+    todos.hidden = !texto || cargando || !lista.length;
+    todos.textContent = lista.length === 1 ? 'Ver el resultado' : `Ver los ${lista.length} resultados`;
+    if(!texto) return;
+    if(cargando || !lista.length){
+      ul.innerHTML = `<li><p>${cargando ? 'Cargando modelos...' : 'No encontramos ese modelo. Prueba con la marca.'}</p></li>`;
+      return;
+    }
+    lista.slice(0, 5).forEach(p => {
+      const li = document.createElement('li');
+      const b = document.createElement('button');
+      b.type = 'button';
+      const img = document.createElement('img');
+      img.alt = '';
+      if(p.Imagen_URL) img.src = proxyImg(p.Imagen_URL);
+      const t = document.createElement('span');
+      t.textContent = String(p.Nombre || '').split('|').map(x => x.trim()).join(' · ');
+      const d = document.createElement('small');
+      d.textContent = [p.Escala, textoPrecio(p)].filter(Boolean).join('   ');
+      t.appendChild(d);
+      b.append(img, t);
+      // Al elegir uno, el catálogo queda mostrando ese modelo
+      b.addEventListener('click', () => { searchInput.value = p.SKU || p.Nombre; paginaActual = 1; render(); mostrarResultados(); });
+      li.appendChild(b);
+      ul.appendChild(li);
+    });
+  }
+
+  function abrirBuscador(){
+    if(buscador.open) return;
+    buscador.showModal();
+    searchInput.focus();
+    searchInput.select();
+  }
+
+  function mostrarResultados(){
+    clearTimeout(debounceTimer);
+    render();
+    buscador.close();
+    if(document.getElementById('catalogo').hidden) verTodos(categoria);
+    else scrollTo({ top: document.querySelector('.site-header').offsetTop, behavior: 'instant' });
+  }
+
   function irAPagina(n){
     paginaActual = n;
     render();
-    window.scrollTo({ top: main.offsetTop - 20, behavior: 'auto' });
+    window.scrollTo({ top: main.getBoundingClientRect().top + scrollY - document.querySelector('.toolbar').offsetHeight, behavior: 'instant' });
   }
 
   // Evita re-renderizar en cada tecla; espera una pausa breve mientras se escribe
@@ -1159,6 +1287,7 @@
   scaleSelect.addEventListener('change', () => { paginaActual = 1; render(); });
   brandSelect.addEventListener('change', () => { paginaActual = 1; render(); });
   sortSelect.addEventListener('change', () => { paginaActual = 1; render(); });
+  [scaleSelect, brandSelect, sortSelect].forEach(x => x.addEventListener('change', () => x.classList.toggle('activo', !!x.value)));
   pagerPrev.addEventListener('click', () => irAPagina(paginaActual - 1));
   pagerNext.addEventListener('click', () => irAPagina(paginaActual + 1));
   iniciarPreventa();
@@ -1176,11 +1305,14 @@
       if(destino.startsWith('#') && enCatalogo()){ e.preventDefault(); location.href = './' + destino; }
     }));
     document.addEventListener('click', e => { if(!hamb.contains(e.target)) hamb.open = false; });
-    const buscar = () => document.getElementById('searchInput').focus();
-    document.querySelector('.lupa').addEventListener('click', e => {
-      if(enCatalogo()){ e.preventDefault(); scrollTo(0,0); buscar(); }
-    });
-    if(location.hash === '#buscar') setTimeout(buscar, 300);
+    document.querySelector('.lupa').addEventListener('click', e => { e.preventDefault(); abrirBuscador(); });
+    document.querySelector('.abrir-busca').addEventListener('click', abrirBuscador);
+    buscador.querySelector('.busca-cerrar').addEventListener('click', () => buscador.close());
+    buscador.addEventListener('click', e => { if(e.target === buscador) buscador.close(); });
+    buscador.querySelector('form').addEventListener('submit', e => { e.preventDefault(); mostrarResultados(); });
+    searchInput.addEventListener('keydown', e => { if(e.key === 'Enter'){ e.preventDefault(); mostrarResultados(); } });
+    document.getElementById('quitarBusqueda').addEventListener('click', () => { searchInput.value = ''; paginaActual = 1; render(); });
+    if(location.hash === '#buscar') setTimeout(abrirBuscador, 300);
   })();
 </script>
 </body>
